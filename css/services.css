@@ -1,0 +1,113 @@
+/* Service pages share the site's branding and the existing price widget. */
+.service-page section { min-height: auto; display: block; }
+.service-page h1, .service-page h2, .service-page h3 { font-family: var(--font-heading); letter-spacing: var(--ls-tight); }
+.service-page h2 { font-size: var(--fs-title-section); line-height: var(--lh-tight); text-align: left; font-weight: 700; }
+.service-page h3 { font-size: var(--fs-title-card); }
+.service-page main > section:nth-of-type(odd) { background: var(--section-bg-a); }
+.service-page main > section:nth-of-type(even) { background: var(--section-bg-b); }
+.skip-link { position: fixed; top: -100px; left: 16px; padding: 12px 20px; background: #fff; color: #163349; z-index: 1010; border: 2px solid #00a8dd; border-radius: 10px; }
+.skip-link:focus { top: 10px; }
+.service-page a:focus-visible, .service-page summary:focus-visible { outline: 3px solid #007ca6; outline-offset: 4px; }
+.landing-hero { margin-top: var(--navbar-offset); padding: 20px 0 var(--section-pad-desktop); }
+.breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 24px; font-size: .8rem; color: #687c89; }
+.breadcrumbs a:hover { color: #007ca6; }
+.landing-hero-grid { display: grid; grid-template-columns: 1.12fr 1fr; grid-template-rows: auto 1fr; grid-template-areas: 'copy price' 'benefits price'; align-items: start; column-gap: clamp(32px, 5vw, 72px); row-gap: 20px; }
+.landing-hero-copy { grid-area: copy; min-width: 0; padding-top: 6px; }
+.landing-eyebrow { display: flex; align-items: center; gap: 8px; color: #007ca6; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 14px; }
+.landing-dot { width: 8px; height: 8px; background: #00a9dd; border-radius: 50%; box-shadow: 0 0 0 5px #e3f4fa; }
+.landing-hero h1 { font-size: clamp(2rem, 3.7vw, 3.25rem); line-height: 1.15; color: #153349; margin-bottom: 22px; overflow-wrap: break-word; }
+.landing-hero h1 span { color: #0099cb; }
+.landing-intro { font-size: 1.05rem; line-height: 1.75; color: #4c6170; max-width: 600px; }
+.landing-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0; }
+.landing-primary, .landing-secondary { display: inline-flex; gap: 12px; justify-content: center; align-items: center; min-height: 50px; border-radius: 12px; padding: 12px 18px; font-weight: 650; font-size: .9rem; }
+.landing-primary { background: #ef743c; color: #fff; box-shadow: 0 5px 16px #ef743c25; }
+.landing-primary:hover { background: #d85e29; }
+.landing-secondary { color: #0067d6; background: #eaf3ff; }
+.landing-secondary:hover { background: #dceaff; }
+.landing-benefits { grid-area: benefits; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .8rem; color: #4d6270; }
+.landing-benefits i { color: #009ac9; margin-right: 4px; }
+.landing-price { grid-area: price; min-width: 0; scroll-margin-top: calc(var(--navbar-offset) + 16px); }
+.service-page .hero-price-check { width: 100%; max-width: none; margin: 0; padding: 26px; border: 1px solid #dfebf0; border-radius: 24px; background: #fff; box-shadow: 0 16px 40px #183e5010; }
+.service-page .hero-price-title { display: block; font-size: 1.25rem; line-height: 1.4; font-weight: 750; margin: 0 0 8px; padding: 0; border: 0; background: none; box-shadow: none; text-align: left; }
+.service-page .hero-price-title::before { display: none; }
+.landing-price-hint, .landing-price-footnote { font-size: .82rem; line-height: 1.6; color: #627783; }
+.landing-price-footnote { margin: 16px 0 0; }
+.landing-price-footnote a { color: #007aab; text-decoration: underline; text-underline-offset: 3px; }
+.service-page .device-select { margin-top: 18px; }
+.service-page .price-check-btn { margin-top: 12px; }
+.service-page .price-check-result { margin-top: 20px; }
+.service-page .price-check-service-name { overflow-wrap: anywhere; }
+.landing-section { padding: var(--section-pad-desktop) 0; }
+.landing-tinted { border: 0; }
+.landing-symptoms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+.landing-symptom { padding: 24px; border: 1px solid #dfeaf0; background: #fff; border-radius: 18px; }
+.landing-symptom > span { color: #75b7cb; font-weight: 700; font-size: .8rem; }
+.landing-symptom h3 { margin: 14px 0 0; line-height: 1.5; color: #163349; }
+.landing-note { display: flex; gap: 20px; align-items: flex-start; margin-top: 24px; padding: 24px; background: #e8f4f9; border-radius: 18px; }
+.landing-note > i { color: #0096c8; font-size: 1.6rem; margin-top: 6px; }
+.landing-note h3 { margin-bottom: 8px; }
+.landing-note p { margin: 0; font-size: .92rem; }
+.landing-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; list-style: none; margin-top: 28px; }
+.landing-steps > li { border-top: 2px solid #ceeaf3; padding-top: 20px; }
+.landing-steps > li > span { color: #009acb; font-size: .8rem; font-weight: 700; }
+.landing-steps h3 { margin: 14px 0 8px; }
+.landing-steps p { font-size: .9rem; margin: 0; }
+.landing-faq-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; }
+.landing-faq-grid > div > p { max-width: 380px; }
+.landing-text-link { color: #007ba6; font-weight: 650; font-size: .9rem; }
+.landing-faq details { background: #fff; border: 1px solid #dfeaf0; border-radius: 14px; margin-bottom: 10px; }
+.landing-faq summary { padding: 20px; color: #18394c; font-weight: 600; cursor: pointer; line-height: 1.5; }
+.landing-faq details[open] summary { border-bottom: 1px solid #edf1f3; }
+.landing-faq details p { padding: 16px 20px 20px; font-size: .9rem; margin: 0; }
+.service-page .find-us { padding: var(--section-pad-desktop) 0; }
+.landing-review-box { display: flex; align-items: center; justify-content: space-between; gap: 36px; }
+.landing-review-box h2 { max-width: 560px; }
+.landing-review-links { display: grid; gap: 12px; flex-shrink: 0; }
+.landing-review-links a { padding: 15px 18px; color: #264b60; background: #f2f7fa; border: 1px solid #dbe9f0; border-radius: 12px; font-size: .85rem; font-weight: 600; }
+.landing-related { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.landing-related a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px; background: #fff; border: 1px solid #dfeaf0; border-radius: 12px; color: #315365; font-size: .9rem; }
+.landing-related a:hover { border-color: #00a8db; color: #00769d; }
+@media (max-width: 968px) {
+    .service-page h2 { font-size: clamp(1.45rem, 5.6vw, 1.95rem); }
+    .landing-section, .service-page .find-us { padding: var(--section-pad-tablet) 0; }
+    .landing-hero-grid { gap: 28px; }
+    .landing-hero-copy { padding-top: 0; }
+    .landing-hero h1 { font-size: clamp(1.9rem, 3.7vw, 3rem); }
+    .landing-hero { padding-bottom: var(--section-pad-tablet); }
+    .landing-price { width: 100%; }
+    .landing-symptoms, .landing-steps { gap: 16px; }
+    .landing-symptom { padding: 18px; }
+    .landing-faq-grid { gap: 28px; }
+    .landing-review-box { display: block; }
+    .landing-review-links { margin-top: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+    .landing-hero-grid { grid-template-columns: 1fr; grid-template-rows: auto auto auto; grid-template-areas: 'copy' 'price' 'benefits'; gap: 20px; }
+    .landing-hero h1 { font-size: clamp(1.9rem, 5.5vw, 3rem); }
+}
+@media (max-width: 760px) {
+    .landing-symptoms { grid-template-columns: 1fr; }
+    .landing-symptom { display: flex; align-items: baseline; gap: 16px; }
+    .landing-symptom h3 { margin: 0; }
+}
+@media (max-width: 640px) {
+    .landing-section, .service-page .find-us { padding: var(--section-pad-mobile) 0; }
+    .landing-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .landing-hero { padding-top: 18px; }
+    .breadcrumbs { margin-bottom: 26px; font-size: .72rem; }
+    .landing-intro { font-size: .96rem; }
+    .landing-actions { display: grid; grid-template-columns: 1fr; margin: 22px 0; }
+    .landing-benefits { display: grid; gap: 8px; }
+    .service-page .hero-price-check { padding: 20px; border-radius: 20px; }
+    .landing-hero { padding-bottom: var(--section-pad-mobile); }
+    .landing-symptoms, .landing-steps, .landing-faq-grid { grid-template-columns: 1fr; }
+    .landing-symptom { display: flex; align-items: baseline; gap: 16px; }
+    .landing-symptom h3 { margin: 0; }
+    .landing-note { padding: 20px; gap: 14px; }
+    .landing-note > i { font-size: 1.2rem; }
+    .landing-related { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .landing-related a { padding: 12px; font-size: .82rem; }
+    .landing-review-links { grid-template-columns: 1fr; }
+}

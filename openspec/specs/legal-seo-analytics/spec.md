@@ -16,7 +16,7 @@ The site SHALL provide `robots.txt` allowing crawling and pointing to the sitema
 
 #### Scenario: Search crawler reads discovery files
 - **WHEN** a crawler requests `robots.txt` and `sitemap.xml`
-- **THEN** the files identify the sitemap URL and list the homepage, privacy policy, consent page, and public offer page
+- **THEN** the files identify the sitemap URL and list the homepage, all ten service pages, privacy policy, consent page, and public offer page
 
 ### Requirement: Homepage structured data
 The homepage SHALL include LocalBusiness JSON-LD describing iService, primary contact information, service area, social/map profiles, and the two office departments.
@@ -35,3 +35,14 @@ The current public pages SHALL include the Yandex.Metrika counter initialization
 #### Scenario: JavaScript is disabled
 - **WHEN** a public page is opened with JavaScript disabled
 - **THEN** the page includes the noscript Yandex.Metrika tracking image
+
+### Requirement: Interaction measurement
+The homepage and service pages SHALL emit device_search_start once per nonempty search session on a page, device_selected, price_check_click, price_result, contact_click, and section view goals through counter 48677588 when available. Parameters SHALL exclude arbitrary typed text. Result statuses SHALL distinguish found, on_request, not_found, and empty. An unavailable analytics library SHALL NOT block site actions.
+
+#### Scenario: Visitor searches for a repair price
+- **WHEN** the visitor types a model, selects it, and requests a price
+- **THEN** the site emits the corresponding goals without including the entered free text
+
+#### Scenario: Visitor views sections
+- **WHEN** a tracked section heading enters the viewport
+- **THEN** its section goal is emitted once for that page load

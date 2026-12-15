@@ -4,6 +4,57 @@
 
 // Wait for DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', function() {
+    // Only interaction names and predefined categories are sent, never typed text.
+    const trackGoal = (name, params = {}) => {
+        if (typeof window.ym !== 'function') return;
+        try {
+            window.ym(48677588, 'reachGoal', name, {
+                page: window.location.pathname,
+                ...params
+            });
+        } catch (error) {
+            // Analytics must never block a visitor's action.
+        }
+    };
+
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        let channel = '';
+        if (href.startsWith('tel:')) channel = 'phone';
+        else if (/^https:\/\/(vk\.com|vk\.me)\//.test(href)) channel = 'vk';
+        else if (href.startsWith('https://t.me/')) channel = 'telegram';
+        else if (href.startsWith('https://yandex.ru/maps/')) channel = 'map';
+        if (!channel) return;
+        const placement = link.closest('.floating-buttons') ? 'bottom_bar'
+            : link.closest('.navbar') ? 'navigation'
+            : link.closest('footer') ? 'footer'
+            : link.closest('#hero') ? 'hero' : 'content';
+        trackGoal('contact_click', { channel, placement });
+    });
+
+    if ('IntersectionObserver' in window) {
+        const sectionNames = {
+            hero: 'hero', 'services-overview': 'services', 'why-choose': 'about',
+            'find-us': 'addresses', reviews: 'reviews', footer: 'contacts',
+            prices: 'prices', symptoms: 'symptoms', process: 'process', faq: 'faq'
+        };
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const section = entry.target.closest('section[id], footer[id], aside[id]');
+                const name = section && sectionNames[section.id];
+                if (name) trackGoal(`section_${name}`);
+                sectionObserver.unobserve(entry.target);
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('section[id], footer[id], aside[id]').forEach((section) => {
+            const heading = section.querySelector('h1, h2, h3');
+            if (heading) sectionObserver.observe(heading);
+        });
+    }
+
     // ========== Hero Price Check Placement ==========
     const heroPriceCheck = document.getElementById('hero-price-check');
     const heroPriceDesktopSlot = document.getElementById('hero-price-check-desktop-slot');
@@ -36,6 +87,15 @@ document.addEventListener('DOMContentLoaded', function() {
         let devices = [];
         let filteredDevices = [];
         let priceEntries = [];
+        let searchStarted = false;
+        let pricesLoaded = false;
+        if (priceCheckButton) priceCheckButton.disabled = true;
+        deviceInput.setAttribute('aria-busy', 'true');
+        const allowedCategories = (deviceSelectRoot.dataset.categories || '').split('|').filter(Boolean);
+        const allowedServices = (deviceSelectRoot.dataset.services || '').split('|').filter(Boolean);
+        const filterPagePrices = (entries) => entries.filter((entry) =>
+            !allowedCategories.length || allowedCategories.includes(entry.category)
+        );
 
         const scrollPriceCheckIntoView = () => {
             if (!heroPriceCheck || !window.matchMedia('(max-width: 968px)').matches) return;
@@ -237,7 +297,7 @@ document.addEventListener('DOMContentLoaded', function() {
         };
 
         const buildPriceRequestUrl = () => {
-            return 'https://vk.com/i_service';
+            return 'https://vk.me/i_service';
         };
 
         const buildUnknownDeviceMessage = (query) => {
@@ -260,7 +320,11 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!priceCheckResult) return;
 
             const normalizedQuery = query.trim().toLowerCase();
-            const matches = priceEntries.filter((entry) => entry.searchKey === normalizedQuery);
+            const modelEntries = priceEntries.filter((entry) => entry.searchKey === normalizedQuery);
+            const matches = modelEntries.filter((entry) =>
+                !allowedServices.length || allowedServices.includes(entry.service)
+            );
+            trackGoal('price_result', { status: !normalizedQuery ? 'empty' : matches.length ? 'found' : modelEntries.length ? 'on_request' : 'not_found' });
 
             if (!normalizedQuery) {
                 priceCheckResult.hidden = false;
@@ -270,7 +334,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (!matches.length) {
                 priceCheckResult.hidden = false;
-                priceCheckResult.innerHTML = `<div class="price-check-empty price-check-empty-action">${buildUnknownDeviceMessage(query.trim())}</div>`;
+                const message = modelEntries.length
+                    ? `<p class="price-check-empty-title">Стоимость для ${escapeHtml(modelEntries[0].model)} уточняется</p><p class="price-check-empty-text">В прайсе пока нет цены на эту услугу для вашей модели. Напишите нам — проверим возможность ремонта и подскажем стоимость.</p><a class="price-check-empty-link" href="${buildPriceRequestUrl()}" target="_blank" rel="noopener noreferrer">Уточнить стоимость в ВК</a>`
+                    : buildUnknownDeviceMessage(query.trim());
+                priceCheckResult.innerHTML = `<div class="price-check-empty price-check-empty-action">${message}</div>`;
                 return;
             }
 
@@ -319,6 +386,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const renderOptions = (items, query = deviceInput.value.trim()) => {
             deviceOptionsList.innerHTML = '';
 
+            if (!pricesLoaded) {
+                const loading = document.createElement('li');
+                loading.className = 'device-options-empty';
+                loading.textContent = 'Загружаем модели и цены…';
+                deviceOptionsList.appendChild(loading);
+                return;
+            }
+
             if (!items.length) {
                 const empty = document.createElement('li');
                 empty.className = 'device-options-empty device-options-empty-action';
@@ -356,6 +431,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 button.setAttribute('role', 'option');
                 button.addEventListener('click', () => {
                     deviceInput.value = device.name;
+                    trackGoal('device_selected', { category: device.group });
                     closeOptions();
                     hidePriceResult();
                     focusSelectedDeviceState();
@@ -378,6 +454,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     button.textContent = device.name;
                     button.addEventListener('click', () => {
                         deviceInput.value = device.name;
+                        trackGoal('device_selected', { category: device.group });
                         closeOptions();
                         hidePriceResult();
                         focusSelectedDeviceState();
@@ -407,8 +484,8 @@ document.addEventListener('DOMContentLoaded', function() {
                         const csvText = await response.text();
                         const entries = normalizePriceEntries(parseCsv(csvText));
                         if (entries.length) {
-                            priceEntries = entries;
-                            return buildDevicesFromPriceEntries(entries);
+                            priceEntries = filterPagePrices(entries);
+                            return buildDevicesFromPriceEntries(priceEntries);
                         }
                     }
                 } catch (error) {
@@ -419,16 +496,20 @@ document.addEventListener('DOMContentLoaded', function() {
             const runtimeEntries = await loadRuntimePriceEntries();
 
             if (runtimeEntries.length) {
-                priceEntries = runtimeEntries;
-                return buildDevicesFromPriceEntries(runtimeEntries);
+                priceEntries = filterPagePrices(runtimeEntries);
+                return buildDevicesFromPriceEntries(priceEntries);
             }
 
             return [];
         };
 
         loadDeviceConfig().then((loadedDevices) => {
+            pricesLoaded = true;
+            deviceInput.setAttribute('aria-busy', 'false');
+            if (priceCheckButton) priceCheckButton.disabled = false;
             devices = loadedDevices;
-            filteredDevices = devices.slice();
+            const query = deviceInput.value.trim().toLowerCase();
+            filteredDevices = query ? devices.filter(device => device.searchText.includes(query)) : devices.slice();
             renderOptions(filteredDevices);
         });
 
@@ -439,6 +520,10 @@ document.addEventListener('DOMContentLoaded', function() {
         });
 
         deviceInput.addEventListener('input', () => {
+            if (!searchStarted && deviceInput.value.trim()) {
+                searchStarted = true;
+                trackGoal('device_search_start');
+            }
             hidePriceResult();
             applyFilter();
         });
@@ -451,7 +536,11 @@ document.addEventListener('DOMContentLoaded', function() {
             if (event.key === 'Enter' && !deviceOptionsList.hidden) {
                 event.preventDefault();
                 if (filteredDevices.length) {
-                    deviceInput.value = filteredDevices[0].name;
+                    const query = deviceInput.value.trim().toLowerCase();
+                    const selectedDevice = filteredDevices.find(device => device.name.toLowerCase() === query)
+                        || filteredDevices[0];
+                    deviceInput.value = selectedDevice.name;
+                    trackGoal('device_selected', { category: selectedDevice.group });
                 }
                 closeOptions();
                 hidePriceResult();
@@ -489,6 +578,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (priceCheckButton) {
             priceCheckButton.addEventListener('click', () => {
+                trackGoal('price_check_click');
                 renderPriceResult(deviceInput.value || '');
             });
         }
@@ -508,16 +598,16 @@ document.addEventListener('DOMContentLoaded', function() {
             const isMobileViewport = window.matchMedia('(max-width: 968px)').matches;
             const hasVisualViewport = Boolean(window.visualViewport);
             const viewportKeyboardOpened = hasVisualViewport
-                ? (window.innerHeight - window.visualViewport.height) > 120
+                ? (window.innerHeight - window.visualViewport.height * window.visualViewport.scale) > 120
                 : false;
             const focusedEditable = isEditableField(document.activeElement);
             const shouldHideButtons = hasVisualViewport
-                ? viewportKeyboardOpened
-                : focusedEditable;
+                ? focusedEditable && viewportKeyboardOpened
+                : isMobileViewport && focusedEditable;
 
             floatingButtons.classList.toggle(
                 'is-hidden-by-keyboard',
-                isMobileViewport && shouldHideButtons
+                shouldHideButtons
             );
         };
 
@@ -543,20 +633,29 @@ document.addEventListener('DOMContentLoaded', function() {
     const navMenu = document.getElementById('nav-menu');
     const navLinks = document.querySelectorAll('.nav-link');
 
-    if (hamburger) {
+    const setMenuOpen = (isOpen) => {
+        hamburger.classList.toggle('active', isOpen);
+        navMenu.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+        hamburger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    };
+
+    if (hamburger && navMenu) {
         hamburger.addEventListener('click', function() {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
+            setMenuOpen(!navMenu.classList.contains('active'));
+        });
+
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setMenuOpen(false));
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+                setMenuOpen(false);
+                hamburger.focus();
+            }
         });
     }
-
-    // Close mobile menu when clicking on a link
-    navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            hamburger.classList.remove('active');
-            navMenu.classList.remove('active');
-        });
-    });
 
     // ========== Scroll UI State ==========
     const navbar = document.getElementById('navbar');

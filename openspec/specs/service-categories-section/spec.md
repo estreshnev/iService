@@ -11,19 +11,13 @@ The homepage SHALL include a service categories section immediately after the he
 - **WHEN** a visitor scrolls down from the hero section
 - **THEN** the next major landing-page section presents the service categories overview before the existing trust/why-choose content
 
-### Requirement: Five service category blocks
-The service categories section SHALL present five large, distinct blocks for Apple repair, Apple unlocking, phones, laptops, and other equipment.
+### Requirement: Ten equal service links
+The service overview SHALL present ten equally styled links covering charging-port replacement, tablet repair, laptop repair, account access recovery, display replacement, phone board repair, camera replacement, battery replacement, camera-glass replacement, and rear-glass replacement.
 
-#### Scenario: Visitor scans service categories
-- **WHEN** a visitor reaches the service categories section
-- **THEN** the visitor can identify blocks for Apple repair, Apple unlocking, phones, laptops, and other equipment without opening another page or interacting with a form
-
-### Requirement: Category block content
-Each service category block SHALL include a clear heading and short supporting text that explains the category at a high level without listing full price data.
-
-#### Scenario: Visitor reads a category block
-- **WHEN** a visitor reads any service category block
-- **THEN** the block communicates what type of work the category covers without presenting a detailed pricing table or exhaustive device list
+#### Scenario: Visitor chooses an advertised service
+- **WHEN** the visitor activates a service tile
+- **THEN** the corresponding standalone service page opens directly
+- **AND** phone, tablet, and laptop work have the same visual weight and tile dimensions
 
 ### Requirement: Responsive and static presentation
 The service categories section SHALL be implemented as static homepage content using the existing HTML/CSS approach and SHALL remain readable on desktop and mobile viewports.

@@ -50,3 +50,14 @@ The price-check widget SHALL move between the desktop hero slot and mobile hero 
 #### Scenario: Viewport crosses mobile breakpoint
 - **WHEN** the viewport changes across the configured mobile breakpoint
 - **THEN** the same price-check widget is moved to the appropriate hero slot without duplicating the widget
+
+### Requirement: Relevant service-page prices
+Service pages SHALL restrict model groups to their device categories and price rows to their advertised services. The same filtering SHALL apply to CSV and generated fallback data. Models with no published price for the advertised service SHALL remain searchable and receive a contact action instead of unrelated prices.
+
+#### Scenario: Exact model entered with the keyboard
+- **WHEN** the visitor enters an exact model name and presses Enter
+- **THEN** an exact match is selected before partial matches such as Pro or Max variants
+
+#### Scenario: Known model has no service price
+- **WHEN** a known model is selected but the source has no row for the advertised service
+- **THEN** the page explains that its service price needs confirmation and offers direct contact

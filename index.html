@@ -2,10 +2,11 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="iService - Качественный ремонт цифровой техники в Вологде. Более 10 лет опыта. Гарантия до 90 дней. Бесплатная диагностика за 15 минут.">
     <title>iService - Ремонт цифровой техники в Вологде | iPhone, Android, ноутбуки, планшеты</title>
     <link rel="canonical" href="https://iservice35.ru/">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
 
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
@@ -16,7 +17,7 @@
             k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
         })(window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
 
-        ym(48677588, 'init', {clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+        ym(48677588, 'init', {clickmap:true, webvisor:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
     </script>
     <!-- /Yandex.Metrika counter -->
 
@@ -86,7 +87,7 @@
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=20261110-9">
     <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
@@ -109,17 +110,12 @@
                     <li><a href="#find-us" class="nav-link">Адреса</a></li>
                     <li><a href="#reviews" class="nav-link">Отзывы</a></li>
                     <li><a href="#footer" class="nav-link">Контакты</a></li>
-                    <li><a href="tel:+79115237191" class="btn btn-primary"><i class="fas fa-phone"></i> +7 (911) 523-71-91</a></li>
                 </ul>
-                <a href="tel:+79115237191" class="btn btn-primary mobile-top-phone" aria-label="Позвонить +7 (911) 523-71-91">
-                    <i class="fas fa-phone"></i>
-                    <span>+7 (911) 523-71-91</span>
-                </a>
-                <div class="hamburger" id="hamburger">
+                <button type="button" class="hamburger" id="hamburger" aria-label="Открыть меню" aria-controls="nav-menu" aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
-                </div>
+                </button>
             </div>
         </div>
     </nav>
@@ -134,13 +130,13 @@
                 <a class="location-item" data-aos="fade-right" href="https://yandex.ru/maps/org/iservice/1248273323" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-map-marker-alt location-icon"></i>
                     <div class="location-info">
-                        <span class="location-address">ул. Предтеченская 31, офис 202</span>
+                        <span class="location-address">ул. Предтеченская, 31, офис 202</span>
                     </div>
                 </a>
                 <a class="location-item" data-aos="fade-left" href="https://yandex.ru/maps/org/iservice/29046570376" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-map-marker-alt location-icon"></i>
                     <div class="location-info">
-                        <span class="location-address">ТРЦ «Мармелад»,<br class="mobile-br"> Пошехонское ш.22, 4 этаж</span>
+                        <span class="location-address">ТРЦ «Мармелад»,<br class="mobile-br"> Пошехонское шоссе, 22, 4 этаж</span>
                     </div>
                 </a>
             </div>
@@ -154,21 +150,21 @@
                 <div class="hero-content">
                     <!-- Heading -->
                     <h1 class="hero-title">
-                        Сервисный центр<br>
-                        <span class="text-accent">№1 в Вологде</span>
+                        Ремонт техники<br>
+                        <span class="text-accent">в Вологде</span>
                     </h1>
 
                     <!-- Description -->
                     <p class="hero-description">
-                        Ремонт телефонов всех брендов, ноутбуков и любой техники от 15 минут или в день обращения. Профессиональное качество. Гарантия 90 дней.                    </p>
+                        Телефоны, планшеты и ноутбуки. Бесплатная диагностика, согласование цены до ремонта и гарантия до 90 дней.                    </p>
 
                     <div id="hero-price-check-mobile-slot"></div>
 
                     <!-- CTA -->
                     <div class="hero-cta">
-                        <p class="hero-cta-label">Напишите нам — ответим за 5 минут</p>
+                        <p class="hero-cta-label">Напишите нам — поможем узнать стоимость</p>
                         <div class="hero-buttons">
-                            <a href="https://vk.com/i_service" target="_blank" rel="noopener noreferrer" class="btn-social btn-vk">
+                            <a href="https://vk.me/i_service" target="_blank" rel="noopener noreferrer" class="btn-social btn-vk">
                                 <i class="fab fa-vk"></i>
                                 <span class="btn-social-name">ВК</span>
                                 <span class="btn-social-arrow"><i class="fas fa-arrow-right"></i></span>
@@ -208,9 +204,10 @@
                                     <input
                                         type="search"
                                         id="device-search"
-                                        class="device-search-input"
+                                        class="device-search-input ym-disable-keys"
                                         name="device_search"
                                         placeholder="Ваше устройство"
+                                        aria-label="Ваше устройство"
                                         autocomplete="off"
                                         autocapitalize="none"
                                         autocorrect="off"
@@ -230,7 +227,7 @@
                         <button type="button" class="price-check-btn" id="price-check-btn">
                             Узнать цену ремонта
                         </button>
-                        <div class="price-check-result" id="price-check-result" hidden></div>
+                        <div class="price-check-result" id="price-check-result" aria-live="polite" hidden></div>
                     </div>
                 </div>
                 </div>
@@ -243,60 +240,10 @@
         <div class="container">
             <div class="services-overview-header">
                 <h2 class="services-overview-title">Чем мы занимаемся</h2>
-                <p class="services-overview-subtitle">Помогаем с техникой Apple, телефонами, ноутбуками и устройствами, за которые часто не берутся другие сервисы.</p>
+                <p class="services-overview-subtitle">Выберите услугу — посмотрите цены и узнайте, как проходит ремонт. Не нашли свою поломку? Напишите нам.</p>
             </div>
 
-            <div class="service-category-grid" aria-label="Основные направления ремонта">
-                <article class="service-category-card service-category-card-featured" data-aos="fade-up">
-                    <div class="service-category-icon" aria-hidden="true">
-                        <i class="fab fa-apple"></i>
-                    </div>
-                    <div class="service-category-body">
-                        <h3>Apple ремонт</h3>
-                        <p>iPhone, iPad, MacBook, iMac и Apple Watch: диагностика, замена модулей, восстановление после влаги и сложный компонентный ремонт.</p>
-                    </div>
-                </article>
-
-                <article class="service-category-card" data-aos="fade-up" data-aos-delay="60">
-                    <div class="service-category-icon" aria-hidden="true">
-                        <i class="fas fa-lock-open"></i>
-                    </div>
-                    <div class="service-category-body">
-                        <h3>Apple разблокировка</h3>
-                        <p>Помогаем с доступом, настройкой Apple ID, переносом данных, сбросом паролей и программным восстановлением устройств.</p>
-                    </div>
-                </article>
-
-                <article class="service-category-card" data-aos="fade-up" data-aos-delay="120">
-                    <div class="service-category-icon" aria-hidden="true">
-                        <i class="fas fa-mobile-screen-button"></i>
-                    </div>
-                    <div class="service-category-body">
-                        <h3>Телефоны</h3>
-                        <p>Ремонт смартфонов разных брендов: экраны, аккумуляторы, разъемы, камеры, динамики, микрофоны и восстановление после падений.</p>
-                    </div>
-                </article>
-
-                <article class="service-category-card" data-aos="fade-up" data-aos-delay="180">
-                    <div class="service-category-icon" aria-hidden="true">
-                        <i class="fas fa-laptop"></i>
-                    </div>
-                    <div class="service-category-body">
-                        <h3>Ноутбуки</h3>
-                        <p>Диагностика, чистка, апгрейд, ремонт плат, замена клавиатур, экранов, разъемов питания и восстановление стабильной работы.</p>
-                    </div>
-                </article>
-
-                <article class="service-category-card" data-aos="fade-up" data-aos-delay="240">
-                    <div class="service-category-icon" aria-hidden="true">
-                        <i class="fas fa-screwdriver-wrench"></i>
-                    </div>
-                    <div class="service-category-body">
-                        <h3>Остальная техника</h3>
-                        <p>Планшеты, компьютеры, игровые приставки, наушники, колонки, роботы-пылесосы и другая цифровая техника.</p>
-                    </div>
-                </article>
-            </div>
+<div class="service-offer-grid"><a class="service-offer-link" href="zamena-razema-zaryadki.html"><i class="fas fa-plug" aria-hidden="true"></i><span>Замена разъёма зарядки телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="remont-planshetov.html"><i class="fas fa-tablet-screen-button" aria-hidden="true"></i><span>Ремонт планшетов</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="remont-noutbukov.html"><i class="fas fa-laptop" aria-hidden="true"></i><span>Ремонт ноутбуков</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="razblokirovka-telefona.html"><i class="fas fa-unlock-keyhole" aria-hidden="true"></i><span>Разблокировка телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="zamena-displeya.html"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i><span>Замена дисплея телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="remont-plat-telefonov.html"><i class="fas fa-microchip" aria-hidden="true"></i><span>Сложный ремонт плат телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="zamena-kamery.html"><i class="fas fa-camera" aria-hidden="true"></i><span>Замена камеры телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="zamena-akkumulyatora.html"><i class="fas fa-battery-half" aria-hidden="true"></i><span>Замена аккумулятора телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="zamena-stekla-kamery.html"><i class="fas fa-camera-retro" aria-hidden="true"></i><span>Замена стекла камеры телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="zamena-zadnego-stekla.html"><i class="fas fa-mobile-screen" aria-hidden="true"></i><span>Замена заднего стекла телефона</span><span aria-hidden="true">↗</span></a></div>
         </div>
     </section>
 
@@ -312,7 +259,7 @@
             <div class="why-choose-content">
                 <div class="why-choose-left-list">
                     <article class="why-info-card">
-                        <h3>Делаем любой ремонт</h3>
+                        <h3>Берёмся за сложный ремонт</h3>
                         <p>Беремся за сложные случаи, с которыми не справляются в других сервисах. От замены стекла до сложного компонентного ремонта плат.</p>
                     </article>
 
@@ -349,7 +296,7 @@
                 <article class="find-us-card">
                     <a class="find-us-address" href="https://yandex.ru/maps/org/iservice/1248273323" target="_blank" rel="noopener noreferrer">
                         <i class="fas fa-map-marker-alt"></i>
-                        <span>ул. Предтеченская 31, офис 202</span>
+                        <span>ул. Предтеченская, 31, офис 202</span>
                     </a>
                     <div class="find-us-phones">
                         <p class="find-us-phones-title">Контакты</p>
@@ -359,7 +306,7 @@
                     <div class="find-us-map-wrap">
                         <iframe
                             src="https://yandex.ru/map-widget/v1/org/iservice/1248273323?z=16"
-                            title="Карта: ул. Предтеченская 31, офис 202"
+                            title="Карта: ул. Предтеченская, 31, офис 202"
                             loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
@@ -368,7 +315,7 @@
                 <article class="find-us-card">
                     <a class="find-us-address" href="https://yandex.ru/maps/org/iservice/29046570376" target="_blank" rel="noopener noreferrer">
                         <i class="fas fa-map-marker-alt"></i>
-                        <span>ТРЦ «Мармелад», Пошехонское ш.22, 4 этаж</span>
+                        <span>ТРЦ «Мармелад», Пошехонское шоссе, 22, 4 этаж</span>
                     </a>
                     <div class="find-us-phones">
                         <p class="find-us-phones-title">Контакты</p>
@@ -378,7 +325,7 @@
                     <div class="find-us-map-wrap">
                         <iframe
                             src="https://yandex.ru/map-widget/v1/org/iservice/29046570376?z=16"
-                            title="Карта: ТРЦ Мармелад, Пошехонское ш.22"
+                            title="Карта: ТРЦ Мармелад, Пошехонское шоссе, 22"
                             loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
@@ -512,7 +459,7 @@
                         Ремонт телефонов, ноутбуков и цифровой техники в Вологде. Быстрый сервис, честные условия и гарантия на работы.
                     </p>
                     <div class="social-links">
-                        <a href="https://vk.com/i_service" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="iService ВКонтакте">
+                        <a href="https://vk.me/i_service" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="iService ВКонтакте">
                             <i class="fab fa-vk"></i>
                         </a>
                         <a href="https://t.me/perez_vol" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="iService Telegram">
@@ -527,8 +474,8 @@
                         <li><i class="fas fa-phone"></i><a href="tel:+79115237191">+7 (911) 523-71-91</a></li>
                         <li><i class="fas fa-phone"></i><a href="tel:+78172504888">Предтеченская: 504-888</a></li>
                         <li><i class="fas fa-phone"></i><a href="tel:+78172504808">Мармелад: 504-808</a></li>
-                        <li><i class="fas fa-map-marker-alt"></i><span>ул. Предтеченская 31, офис 202</span></li>
-                        <li><i class="fas fa-map-marker-alt"></i><span>ТРЦ «Мармелад», Пошехонское ш.22, 4 этаж</span></li>
+                        <li><i class="fas fa-map-marker-alt"></i><span>ул. Предтеченская, 31, офис 202</span></li>
+                        <li><i class="fas fa-map-marker-alt"></i><span>ТРЦ «Мармелад», Пошехонское шоссе, 22, 4 этаж</span></li>
                     </ul>
                 </div>
 
@@ -558,13 +505,16 @@
     <div class="floating-buttons" aria-label="Быстрые контакты">
         <p class="floating-buttons-title">Наши контакты</p>
         <a href="tel:+79115237191" class="floating-btn floating-btn-phone" aria-label="Позвонить">
-            <i class="fas fa-phone"></i>
+            <i class="fas fa-phone" aria-hidden="true"></i>
+            <span class="contact-action-label">Позвонить</span>
         </a>
-        <a href="https://vk.com/i_service" target="_blank" rel="noopener noreferrer" class="floating-btn floating-btn-vk" aria-label="Написать в ВК">
-            <i class="fab fa-vk"></i>
+        <a href="https://vk.me/i_service" target="_blank" rel="noopener noreferrer" class="floating-btn floating-btn-vk" aria-label="Написать в ВК">
+            <i class="fab fa-vk" aria-hidden="true"></i>
+            <span class="contact-action-label">Написать в ВК</span>
         </a>
         <a href="https://t.me/perez_vol" target="_blank" rel="noopener noreferrer" class="floating-btn floating-btn-telegram" aria-label="Написать в Telegram">
-            <i class="fab fa-telegram"></i>
+            <i class="fab fa-telegram" aria-hidden="true"></i>
+            <span class="contact-action-label">Telegram</span>
         </a>
     </div>
 
@@ -580,7 +530,7 @@
 
     <!-- Custom JavaScript -->
     <script src="js/animations.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20261110-8"></script>
 
 </body>
 </html>
