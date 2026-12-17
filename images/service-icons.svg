@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rim" x2=".7" y2="1">
+      <stop stop-color="#48c5fc"/><stop offset=".45" stop-color="#1387d6"/><stop offset="1" stop-color="#1252a0"/>
+    </linearGradient>
+    <linearGradient id="shell" x2=".85" y2="1">
+      <stop stop-color="#effeff"/><stop offset=".45" stop-color="#9ce8ff"/><stop offset="1" stop-color="#38a5f3"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".6" y2="1">
+      <stop stop-color="#63edff"/><stop offset=".55" stop-color="#00b6f6"/><stop offset="1" stop-color="#0875e2"/>
+    </linearGradient>
+    <linearGradient id="orange" x2=".55" y2="1">
+      <stop stop-color="#ffcc67"/><stop offset=".55" stop-color="#ff954b"/><stop offset="1" stop-color="#ff602d"/>
+    </linearGradient>
+    <radialGradient id="lens" cx=".35" cy=".32" r=".74">
+      <stop stop-color="#2bc6ff"/><stop offset=".48" stop-color="#1462bb"/><stop offset="1" stop-color="#102d68"/>
+    </radialGradient>
+    <g id="phone">
+      <rect x="28" y="10" width="47" height="77" rx="10" fill="url(#rim)"/>
+      <rect x="27" y="8" width="46" height="77" rx="10" fill="url(#shell)" stroke="#289ee6" stroke-width="1.5"/>
+      <rect x="30" y="11" width="40" height="71" rx="8" fill="url(#blue)"/>
+      <path d="M30 59Q42 36 70 30V19Q70 11 62 11H38Q30 11 30 19Z" fill="white" opacity=".23"/>
+      <rect x="43" y="14" width="14" height="4" rx="2" fill="#185389"/>
+      <path d="M42 78h16" stroke="white" stroke-linecap="round" stroke-width="2.4"/>
+    </g>
+    <g id="spark">
+      <path d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12" fill="url(#orange)" stroke="white" stroke-width="1.8"/>
+    </g>
+    <g id="optic">
+      <circle r="14" fill="url(#rim)" stroke="#dafaff" stroke-width="2"/>
+      <circle r="10.5" fill="url(#lens)"/>
+      <circle r="5.8" fill="#062759"/>
+      <circle cx="-4" cy="-4" r="2.7" fill="white"/>
+      <circle cx="4" cy="4" r="1.6" fill="#5defff"/>
+    </g>
+    <g id="bolt">
+      <path d="M5-19L-12 3h10l-3 16L13-5H2Z" stroke-linejoin="round" fill="url(#orange)" stroke="white" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <symbol id="charging" viewBox="0 0 112 96">
+    <g transform="rotate(-12 48 48)">
+      <use href="#phone"/>
+      <use href="#bolt" x="50" y="46"/>
+    </g>
+    <g transform="rotate(18 82 60)">
+      <path d="M82 71v16" stroke="#167ccd" stroke-width="8" stroke-linecap="round"/>
+      <rect x="74" y="38" width="16" height="19" rx="4" fill="#cee9ff" stroke="#307cb5" stroke-width="2"/>
+      <path d="M78 43h8" stroke="#3175aa" stroke-width="2" stroke-linecap="round"/>
+      <rect x="69" y="51" width="26" height="25" rx="6" fill="url(#shell)" stroke="white" stroke-width="2"/>
+      <path d="M76 61h12m-12 5h12" stroke="#268cd6" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </symbol>
+
+  <symbol id="tablet" viewBox="0 0 112 96">
+    <g transform="rotate(-10 50 48)">
+      <rect x="21" y="11" width="62" height="76" rx="9" fill="url(#rim)"/>
+      <rect x="19" y="9" width="62" height="76" rx="9" fill="url(#shell)" stroke="#238bd0" stroke-width="1.5"/>
+      <rect x="23" y="13" width="54" height="68" rx="6" fill="url(#blue)"/>
+      <path d="M23 60Q31 26 77 29V19Q77 13 71 13H29Q23 13 23 19Z" fill="white" opacity=".33"/>
+      <path d="M23 66Q59 67 77 38V75Q77 81 71 81H29Q23 81 23 75Z" fill="#004cc6" opacity=".22"/>
+      <path d="M40 77h20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(31 82 55)">
+      <path d="M77 30a5 5 0 0 1 10 0v44l-5 10-5-10Z" fill="url(#orange)" stroke="white" stroke-width="2"/>
+      <path d="M77 38h10" stroke="white" stroke-width="3"/>
+    </g>
+  </symbol>
+
+  <symbol id="laptop" viewBox="0 0 112 96">
+    <rect x="17" y="18" width="78" height="55" rx="7" fill="url(#rim)"/>
+    <rect x="21" y="22" width="70" height="46" rx="4" fill="url(#blue)"/>
+    <path d="M21 59Q35 28 91 31V26Q91 22 87 22H25Q21 22 21 26Z" fill="white" opacity=".35"/>
+    <path d="M17 69H95L105 79Q105 84 97 84H15Q7 84 7 79Z" fill="url(#rim)"/>
+    <path d="M17 69H95L105 79H7Z" fill="url(#shell)"/>
+    <path d="M46 74H66L68 78H44Z" fill="white" opacity=".8"/>
+    <use href="#spark" transform="translate(81 27) scale(1.45)"/>
+    <use href="#spark" transform="translate(64 40) scale(.64)"/>
+  </symbol>
+
+  <symbol id="unlock" viewBox="0 0 112 96">
+    <use href="#phone" transform="rotate(-11 50 47)"/>
+    <path d="M63 57V46a13 13 0 0 1 26 0" fill="none" stroke="#ecfcff" stroke-width="11" stroke-linecap="round"/>
+    <path d="M63 57V46a13 13 0 0 1 26 0" fill="none" stroke="#268bd6" stroke-width="6" stroke-linecap="round"/>
+    <rect x="54" y="51" width="42" height="34" rx="9" fill="url(#orange)" stroke="white" stroke-width="2.5"/>
+    <circle cx="75" cy="66" r="5" fill="white"/>
+    <path d="M75 68v7" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="display" viewBox="0 0 112 96">
+    <g transform="rotate(-13 42 48) translate(-8)">
+      <use href="#phone"/>
+      <path d="M30 35l13 10-5 7 18 14M43 45l7-9-3-10 9-14" stroke="white" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <g transform="rotate(13 70 50) translate(20 4)">
+      <rect x="30" y="10" width="40" height="70" rx="8" fill="url(#shell)" fill-opacity=".9" stroke="#168fe1" stroke-width="2.2"/>
+      <path d="M35 47l19-19m-8 21 9-9" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <path d="M45 16h10" stroke="#1f84c7" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <use href="#spark" transform="translate(88 23) scale(1.16)"/>
+  </symbol>
+
+  <symbol id="board" viewBox="0 0 112 96">
+    <g transform="rotate(-10 56 48)">
+      <path d="M33 8v80M48 8v80M64 8v80M79 8v80M16 25h80M16 40h80M16 56h80M16 71h80" stroke="#2886d3" stroke-width="5" stroke-linecap="round"/>
+      <rect x="23" y="15" width="66" height="66" rx="11" fill="url(#rim)"/>
+      <rect x="22" y="13" width="66" height="66" rx="11" fill="url(#blue)" stroke="#147dc1" stroke-width="1.5"/>
+      <rect x="32" y="23" width="46" height="46" rx="7" fill="url(#shell)" stroke="white" stroke-width="2"/>
+      <rect x="38" y="29" width="34" height="34" rx="5" fill="url(#rim)"/>
+      <path d="M44 39v-4h6M66 53v4h-6" stroke="#9ceaff" stroke-width="2" fill="none"/>
+      <circle cx="28" cy="19" r="2" fill="white"/>
+    </g>
+    <use href="#spark" transform="translate(84 69) scale(1.3)"/>
+  </symbol>
+
+  <symbol id="camera" viewBox="0 0 112 96">
+    <g transform="rotate(-10 56 48)">
+      <rect x="22" y="15" width="72" height="71" rx="19" fill="url(#rim)"/>
+      <rect x="20" y="11" width="72" height="72" rx="19" fill="url(#shell)" stroke="#1e9be6" stroke-width="1.6"/>
+      <use href="#optic" x="40" y="31"/>
+      <use href="#optic" x="40" y="63"/>
+      <use href="#optic" x="72" y="47"/>
+      <circle cx="72" cy="23" r="6" fill="url(#orange)" stroke="white" stroke-width="2"/>
+      <circle cx="72" cy="70" r="5" fill="#1e76bc"/>
+    </g>
+  </symbol>
+
+  <symbol id="battery" viewBox="0 0 112 96">
+    <g transform="rotate(13 56 48)">
+      <rect x="46" y="5" width="20" height="12" rx="4" fill="url(#rim)"/>
+      <rect x="32" y="14" width="50" height="73" rx="10" fill="url(#rim)"/>
+      <rect x="30" y="12" width="50" height="73" rx="10" fill="url(#shell)" stroke="#238bd0" stroke-width="1.7"/>
+      <rect x="35" y="17" width="40" height="63" rx="6" fill="#edfbff"/>
+      <path d="M35 35H75V74Q75 80 69 80H41Q35 80 35 74Z" fill="url(#blue)"/>
+      <path d="M35 50h40M35 65h40" stroke="#e8fbff" stroke-width="3"/>
+      <use href="#bolt" transform="translate(55 49) scale(1.3)"/>
+    </g>
+  </symbol>
+
+  <symbol id="lens-glass" viewBox="0 0 112 96">
+    <use href="#optic" transform="translate(45 53) scale(2.45)"/>
+    <circle cx="69" cy="40" r="31" fill="url(#shell)" fill-opacity=".74" stroke="white" stroke-width="5"/>
+    <circle cx="69" cy="40" r="31" fill="none" stroke="#259ce7" stroke-width="2"/>
+    <path d="M51 41a18 18 0 0 1 18-18M87 39a18 18 0 0 1-18 18" fill="none" stroke="white" stroke-linecap="round" stroke-width="4"/>
+    <use href="#spark" transform="translate(89 22) scale(1.2)"/>
+  </symbol>
+
+  <symbol id="back-glass" viewBox="0 0 112 96">
+    <g transform="rotate(-13 42 50)">
+      <rect x="20" y="11" width="46" height="76" rx="10" fill="url(#rim)"/>
+      <rect x="18" y="8" width="46" height="76" rx="10" fill="url(#blue)" stroke="#1878ce" stroke-width="1.5"/>
+      <rect x="22" y="12" width="20" height="29" rx="7" fill="#a0eaff"/>
+      <use href="#optic" transform="translate(32 20) scale(.44)"/>
+      <use href="#optic" transform="translate(32 33) scale(.44)"/>
+      <circle cx="48" cy="19" r="3" fill="white"/>
+    </g>
+    <g transform="rotate(12 73 50)">
+      <path fill-rule="evenodd" d="M60 13h25q9 0 9 9v53q0 9-9 9H60q-9 0-9-9V22q0-9 9-9Zm1 5q-5 0-5 5v14q0 5 5 5h8q5 0 5-5V23q0-5-5-5Z" fill="url(#shell)" fill-opacity=".94" stroke="#2696df" stroke-width="1.8"/>
+      <path d="M64 65l17-17m-7 19 7-7" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <use href="#spark" x="88" y="24"/>
+  </symbol>
+</svg>

@@ -156,28 +156,7 @@ if (typeof AOS !== 'undefined') {
     animate();
 })();
 
-// ========== Typed.js for Hero Title ==========
 document.addEventListener('DOMContentLoaded', function() {
-
-    const typedElement = document.querySelector('.typed-text');
-
-    if (typedElement && typeof Typed !== 'undefined') {
-        new Typed('.typed-text', {
-            strings: [
-                'любой сложности',
-                'в Вологде',
-                'с гарантией',
-                'быстро и качественно'
-            ],
-            typeSpeed: 80,
-            backSpeed: 60,
-            backDelay: 2000,
-            loop: true,
-            showCursor: true,
-            cursorChar: '|'
-        });
-    }
-
     // ========== GSAP Animations Setup ==========
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
 

@@ -3,21 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="iService - Качественный ремонт цифровой техники в Вологде. Более 10 лет опыта. Гарантия до 90 дней. Бесплатная диагностика за 15 минут.">
-    <title>iService - Ремонт цифровой техники в Вологде | iPhone, Android, ноутбуки, планшеты</title>
+    <meta name="description" content="Ремонт телефонов, планшетов и ноутбуков в Вологде. Цены по моделям, бесплатная диагностика и гарантия до 90 дней. Адреса и телефоны двух сервисов iService.">
+    <title>Ремонт телефонов, планшетов и ноутбуков в Вологде | iService</title>
     <link rel="canonical" href="https://iservice35.ru/">
     <link rel="icon" href="images/logo.svg" type="image/svg+xml">
 
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){
-            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-            m[i].l=1*new Date();
-            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
+        if (['iservice35.ru', 'www.iservice35.ru', 'service35.ru', 'www.service35.ru'].includes(location.hostname)
+            && !/^\/test(?:\/|$)/i.test(location.pathname)) {
+            (function(m,e,t,r,i,k,a){
+                m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+                m[i].l=1*new Date();
+                for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+                k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+            })(window, document,'script','https://mc.yandex.ru/metrika/tag.js', 'ym');
 
-        ym(48677588, 'init', {clickmap:true, webvisor:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+            ym(48677588, 'init', {clickmap:true, webvisor:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+        }
     </script>
     <!-- /Yandex.Metrika counter -->
 
@@ -38,7 +41,6 @@
             },
             "sameAs": [
                 "https://vk.com/i_service",
-                "https://t.me/perez_vol",
                 "https://yandex.ru/maps/org/iservice/1248273323",
                 "https://yandex.ru/maps/org/iservice/29046570376"
             ],
@@ -87,7 +89,7 @@
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/styles.css?v=20261110-9">
+    <link rel="stylesheet" href="css/styles.css?v=20261217-6">
     <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
@@ -156,22 +158,18 @@
 
                     <!-- Description -->
                     <p class="hero-description">
-                        Телефоны, планшеты и ноутбуки. Бесплатная диагностика, согласование цены до ремонта и гарантия до 90 дней.                    </p>
+                        Ремонтируем телефоны, планшеты и ноутбуки. Бесплатно проверим устройство и согласуем цену до ремонта. Гарантия до 90 дней.
+                    </p>
 
                     <div id="hero-price-check-mobile-slot"></div>
 
                     <!-- CTA -->
                     <div class="hero-cta">
-                        <p class="hero-cta-label">Напишите нам — поможем узнать стоимость</p>
+                        <p class="hero-cta-label">Укажите модель и опишите поломку</p>
                         <div class="hero-buttons">
                             <a href="https://vk.me/i_service" target="_blank" rel="noopener noreferrer" class="btn-social btn-vk">
                                 <i class="fab fa-vk"></i>
-                                <span class="btn-social-name">ВК</span>
-                                <span class="btn-social-arrow"><i class="fas fa-arrow-right"></i></span>
-                            </a>
-                            <a href="https://t.me/perez_vol" target="_blank" rel="noopener noreferrer" class="btn-social btn-telegram">
-                                <i class="fab fa-telegram"></i>
-                                <span class="btn-social-name">Telegram</span>
+                                <span class="btn-social-name">Написать в ВК</span>
                                 <span class="btn-social-arrow"><i class="fas fa-arrow-right"></i></span>
                             </a>
                         </div>
@@ -197,7 +195,7 @@
                     <div id="hero-price-check-desktop-slot">
                         <!-- Quick Price Check -->
                         <div class="hero-price-check hero-price-check-right" id="hero-price-check">
-                            <p class="hero-price-title">Узнайте цену ремонта за 1 минуту</p>
+                            <p class="hero-price-title">Сколько стоит ремонт?</p>
                         <div class="device-select" id="device-select">
                             <div class="device-select-control">
                                 <i class="fas fa-mobile-alt device-select-icon" aria-hidden="true"></i>
@@ -206,7 +204,7 @@
                                         id="device-search"
                                         class="device-search-input ym-disable-keys"
                                         name="device_search"
-                                        placeholder="Ваше устройство"
+                                        placeholder="Например, айфон 13"
                                         aria-label="Ваше устройство"
                                         autocomplete="off"
                                         autocapitalize="none"
@@ -225,13 +223,13 @@
                             <ul class="device-options" id="device-options" role="listbox" hidden></ul>
                         </div>
                         <button type="button" class="price-check-btn" id="price-check-btn">
-                            Узнать цену ремонта
+                            Показать цены
                         </button>
-                        <div class="price-check-result" id="price-check-result" aria-live="polite" hidden></div>
                     </div>
                 </div>
                 </div>
             </div>
+            <div class="price-check-result" id="price-check-result" aria-live="polite" hidden></div>
         </div>
     </section>
 
@@ -239,43 +237,85 @@
     <section class="services-overview" id="services-overview">
         <div class="container">
             <div class="services-overview-header">
-                <h2 class="services-overview-title">Чем мы занимаемся</h2>
-                <p class="services-overview-subtitle">Выберите услугу — посмотрите цены и узнайте, как проходит ремонт. Не нашли свою поломку? Напишите нам.</p>
+                <h2 class="services-overview-title">Услуги и цены</h2>
+                <p class="services-overview-subtitle">Не уверены, какой ремонт нужен? <a href="https://vk.me/i_service" target="_blank" rel="noopener noreferrer">Спросите&nbsp;мастера&nbsp;в&nbsp;ВК</a>.</p>
             </div>
 
-<div class="service-offer-grid"><a class="service-offer-link" href="zamena-razema-zaryadki.html"><i class="fas fa-plug" aria-hidden="true"></i><span>Замена разъёма зарядки телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="remont-planshetov.html"><i class="fas fa-tablet-screen-button" aria-hidden="true"></i><span>Ремонт планшетов</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="remont-noutbukov.html"><i class="fas fa-laptop" aria-hidden="true"></i><span>Ремонт ноутбуков</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="razblokirovka-telefona.html"><i class="fas fa-unlock-keyhole" aria-hidden="true"></i><span>Разблокировка телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="zamena-displeya.html"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i><span>Замена дисплея телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="remont-plat-telefonov.html"><i class="fas fa-microchip" aria-hidden="true"></i><span>Сложный ремонт плат телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="zamena-kamery.html"><i class="fas fa-camera" aria-hidden="true"></i><span>Замена камеры телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="zamena-akkumulyatora.html"><i class="fas fa-battery-half" aria-hidden="true"></i><span>Замена аккумулятора телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="zamena-stekla-kamery.html"><i class="fas fa-camera-retro" aria-hidden="true"></i><span>Замена стекла камеры телефона</span><span aria-hidden="true">↗</span></a><a class="service-offer-link" href="zamena-zadnego-stekla.html"><i class="fas fa-mobile-screen" aria-hidden="true"></i><span>Замена заднего стекла телефона</span><span aria-hidden="true">↗</span></a></div>
+            <div class="service-offer-grid">
+                <a class="service-offer-link" href="zamena-razema-zaryadki.html">
+                    <svg width="112" height="96" aria-hidden="true" focusable="false"><use href="images/service-icons.svg#charging"></use></svg>
+                    <span>Замена разъёма зарядки</span>
+                </a>
+                <a class="service-offer-link" href="remont-planshetov.html">
+                    <svg width="112" height="96" aria-hidden="true" focusable="false"><use href="images/service-icons.svg#tablet"></use></svg>
+                    <span>Ремонт планшетов</span>
+                </a>
+                <a class="service-offer-link" href="remont-noutbukov.html">
+                    <svg width="112" height="96" aria-hidden="true" focusable="false"><use href="images/service-icons.svg#laptop"></use></svg>
+                    <span>Ремонт ноутбуков</span>
+                </a>
+                <a class="service-offer-link" href="razblokirovka-telefona.html">
+                    <svg width="112" height="96" aria-hidden="true" focusable="false"><use href="images/service-icons.svg#unlock"></use></svg>
+                    <span>Разблокировка телефона</span>
+                </a>
+                <a class="service-offer-link" href="zamena-displeya.html">
+                    <svg width="112" height="96" aria-hidden="true" focusable="false"><use href="images/service-icons.svg#display"></use></svg>
+                    <span>Замена дисплея</span>
+                </a>
+                <a class="service-offer-link" href="remont-plat-telefonov.html">
+                    <svg width="112" height="96" aria-hidden="true" focusable="false"><use href="images/service-icons.svg#board"></use></svg>
+                    <span>Ремонт платы телефона</span>
+                </a>
+                <a class="service-offer-link" href="zamena-kamery.html">
+                    <svg width="112" height="96" aria-hidden="true" focusable="false"><use href="images/service-icons.svg#camera"></use></svg>
+                    <span>Замена камеры</span>
+                </a>
+                <a class="service-offer-link" href="zamena-akkumulyatora.html">
+                    <svg width="112" height="96" aria-hidden="true" focusable="false"><use href="images/service-icons.svg#battery"></use></svg>
+                    <span>Замена аккумулятора</span>
+                </a>
+                <a class="service-offer-link" href="zamena-stekla-kamery.html">
+                    <svg width="112" height="96" aria-hidden="true" focusable="false"><use href="images/service-icons.svg#lens-glass"></use></svg>
+                    <span>Замена стекла камеры</span>
+                </a>
+                <a class="service-offer-link" href="zamena-zadnego-stekla.html">
+                    <svg width="112" height="96" aria-hidden="true" focusable="false"><use href="images/service-icons.svg#back-glass"></use></svg>
+                    <span>Замена заднего стекла</span>
+                </a>
+            </div>
+            <p class="other-devices">Ещё ремонтируем часы, наушники, приставки, компьютеры, колонки и роботы-пылесосы. <a href="#hero-price-check">Найти своё устройство</a></p>
         </div>
     </section>
 
     <!-- Why Choose Us Section -->
     <section class="why-choose" id="why-choose">
         <div class="container">
-            <h2 class="why-choose-title">
+            <h2 class="why-choose-title" id="how-it-works">
                 <span class="why-choose-brand"><span class="why-choose-i">i</span>Service</span>
                 <span class="why-choose-dash">—</span>
-                <span class="why-choose-accent">сервис, которому доверяют</span>
+                <span class="why-choose-accent">два сервиса в Вологде</span>
             </h2>
 
             <div class="why-choose-content">
                 <div class="why-choose-left-list">
                     <article class="why-info-card">
-                        <h3>Берёмся за сложный ремонт</h3>
-                        <p>Беремся за сложные случаи, с которыми не справляются в других сервисах. От замены стекла до сложного компонентного ремонта плат.</p>
-                    </article>
-
-                    <article class="why-info-card">
                         <h3>Бесплатная диагностика</h3>
-                        <p>Согласовываем точную стоимость после бесплатной диагностики. Даём гарантию до 90 дней</p>
+                        <p>Если телефон не заряжается, проверим кабель, разъём и аккумулятор. Объясним, в чём дело и нужен ли ремонт.</p>
                     </article>
 
                     <article class="why-info-card">
-                        <h3>Честный сервис и гарантия</h3>
-                        <p>Прозрачные условия до начала работ.</p>
+                        <h3>Цена и оплата</h3>
+                        <p>Сначала согласуем с вами стоимость. Оплата после ремонта, если не договорились иначе.</p>
                     </article>
 
                     <article class="why-info-card">
-                        <h3>Скорость без потери качества</h3>
-                        <p>Большинство ремонтов от 15 минут до 3 часов</p>
+                        <h3>Срок ремонта</h3>
+                        <p>Обычно ремонт занимает от 15 минут до 3 часов. Если деталь нужно заказать, заранее скажем, сколько ждать.</p>
+                    </article>
+
+                    <article class="why-info-card">
+                        <h3>Гарантия до 90 дней</h3>
+                        <p>Гарантия распространяется на работу и установленные детали. Точный срок назовём до начала ремонта.</p>
                     </article>
                 </div>
 
@@ -290,10 +330,10 @@
     <!-- Find Us Section -->
     <section class="find-us" id="find-us">
         <div class="container">
-            <h2 class="find-us-title">Удобное расположение сервисных центров</h2>
+            <h2 class="find-us-title">Адреса и телефоны</h2>
 
             <div class="find-us-grid">
-                <article class="find-us-card">
+                <article class="find-us-card" data-branch="predtechenskaya">
                     <a class="find-us-address" href="https://yandex.ru/maps/org/iservice/1248273323" target="_blank" rel="noopener noreferrer">
                         <i class="fas fa-map-marker-alt"></i>
                         <span>ул. Предтеченская, 31, офис 202</span>
@@ -312,7 +352,7 @@
                     </div>
                 </article>
 
-                <article class="find-us-card">
+                <article class="find-us-card" data-branch="marmelad">
                     <a class="find-us-address" href="https://yandex.ru/maps/org/iservice/29046570376" target="_blank" rel="noopener noreferrer">
                         <i class="fas fa-map-marker-alt"></i>
                         <span>ТРЦ «Мармелад», Пошехонское шоссе, 22, 4 этаж</span>
@@ -339,7 +379,7 @@
         <div class="container">
             <div class="find-us-reviews">
                 <div class="reviews-header">
-                    <h2 class="reviews-title">Отзывы из Яндекс Карт</h2>
+                    <h2 class="reviews-title">Отзывы на Яндекс Картах</h2>
                     <div class="reviews-links" aria-label="Ссылки на отзывы в Яндекс Картах">
                         <a class="reviews-link" href="https://yandex.ru/maps/org/iservice/1248273323/reviews/" target="_blank" rel="noopener noreferrer">
                             Предтеченская
@@ -456,14 +496,11 @@
                         <img src="images/logo.svg" alt="iService" class="footer-logo-image">
                     </div>
                     <p class="footer-description">
-                        Ремонт телефонов, ноутбуков и цифровой техники в Вологде. Быстрый сервис, честные условия и гарантия на работы.
+                        Перед поездкой позвоните или напишите нам. Подскажем, есть ли нужная деталь и в какой филиал лучше приехать.
                     </p>
                     <div class="social-links">
                         <a href="https://vk.me/i_service" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="iService ВКонтакте">
                             <i class="fab fa-vk"></i>
-                        </a>
-                        <a href="https://t.me/perez_vol" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="iService Telegram">
-                            <i class="fab fa-telegram"></i>
                         </a>
                     </div>
                 </div>
@@ -525,12 +562,10 @@
     <!-- AOS Animation Library -->
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
-    <!-- Typed.js for typing animation -->
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.16"></script>
-
     <!-- Custom JavaScript -->
-    <script src="js/animations.js"></script>
-    <script src="js/main.js?v=20261110-8"></script>
+    <script src="js/animations.js?v=20261217-1"></script>
+    <script src="js/catalog.js?v=20261217-2"></script>
+    <script src="js/main.js?v=20261217-6"></script>
 
 </body>
 </html>
